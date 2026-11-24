@@ -1,4 +1,19 @@
+form{
+    border: 1px solid green;
+    border-radius: 20px;
+    text-align: center;
+    color: green;
+    width: 30%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 100px;
+    box-shadow: 10px 10px 10px lightgreen;
+    background-color: lightgreen;
+}
+
 main{
+    display: none;
     margin: auto;
     margin-top: 40px;
     width: 40%;
@@ -23,4 +38,7 @@ img{
 p{
     color: red;
     text-shadow: 2px 2px 5px red;
+}
+button{
+    margin-bottom: 10px;
 }
