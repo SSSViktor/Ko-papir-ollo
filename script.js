@@ -12,15 +12,24 @@ function adatBevitel(){
     const nevValue = document.getElementById("nev").value
     const emailValue = document.getElementById("email").value
 
-    if (!regex.test(nevValue)){
+
+    if (nevValue == ""){
+        document.getElementById("hiba").innerHTML = "Kell hogy legyen név!";
+        return;
+    }
+    else if (!regex.test(nevValue)){
         document.getElementById("hiba").innerHTML = "Csak betűket tartalmazhat a név!";
         return;
     }
     else if (nevValue.length < 8 || nevValue.length > 20){
-        document.getElementById("hiba").innerHTML = "8 és 20 db karakter lehet maximum a név!";
+        document.getElementById("hiba").innerHTML = "8 és 20 db karakternek kell leenie a névnek!";
         return;
     }
 
+    else if (emailValue == ""){
+        document.getElementById("hiba").innerHTML = "Kell hogy legyen e-mail!";
+        return;
+    }
     else if (
         !(emailValue.includes("@")) ||
         !(emailValue.includes(".", emailValue.indexOf("@"))) ||
@@ -28,7 +37,7 @@ function adatBevitel(){
         emailValue[0] == "@" ||
         emailValue.indexOf("@") + 1 == emailValue.indexOf("."))
     {
-        document.getElementById("hiba").innerHTML = "Nem helyes az ímél formátuma!";
+        document.getElementById("hiba").innerHTML = "Nem helyes az e-mail formátuma!";
         return;
     }
 
@@ -86,4 +95,7 @@ function Ujrakezdes(){
     document.getElementById("gepP").innerHTML = "0";
     document.getElementById("jatekosP").innerHTML = "0";
     isPlaying = true;
+    if (lastImg) 
+            lastImg.style.border = "none";
+        lastImg = img;
 }
