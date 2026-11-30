@@ -12,7 +12,6 @@ function adatBevitel(){
     const nevValue = document.getElementById("nev").value
     const emailValue = document.getElementById("email").value
 
-
     if (nevValue == ""){
         document.getElementById("hiba").innerHTML = "Kell hogy legyen név!";
         return;
@@ -98,4 +97,4 @@ function Ujrakezdes(){
     if (lastImg) 
             lastImg.style.border = "none";
         lastImg = img;
-}
+}   
