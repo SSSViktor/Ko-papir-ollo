@@ -1,11 +1,9 @@
+let userName;
+let isPlaying = true;
 let lastImg = null;
 
 let jatekospont = 0;
 let gepPont = 0;
-
-let userName;
-
-let isPlaying = true;
 
 function adatBevitel(){
     const regex = /^[a-zA-ZáÁűŰúÚőŐéÉóÓüÜöÖ]+$/;
@@ -50,7 +48,6 @@ function jatekosValasztas(img) {
         if (lastImg) 
             lastImg.style.border = "none";
         lastImg = img;
-
         img.style.border = "5px solid red";
 
         let gepvalasztas = ["papir", "ko", "ollo"][Math.floor(Math.random() * 3)];
@@ -58,28 +55,23 @@ function jatekosValasztas(img) {
 
         if ((img.alt == "papir" && gepvalasztas == "ko") ||
             (img.alt == "ko" && gepvalasztas == "ollo") ||
-            (img.alt == "ollo" && gepvalasztas == "papir"))
-        {
+            (img.alt == "ollo" && gepvalasztas == "papir")){
             document.getElementById("jatekosP").innerHTML = ++jatekospont;
             document.getElementById("eredmeny").innerHTML = "Eredmény: Nyertél " + userName;
         }
-        else if (img.alt == gepvalasztas)
-        {
+        else if (img.alt == gepvalasztas){
             document.getElementById("eredmeny").innerHTML = "Eredmény: Döntetlen!";
         }
-        else
-        {
+        else{
             document.getElementById("gepP").innerHTML = ++gepPont;
             document.getElementById("eredmeny").innerHTML = "Eredmény: Vesztettél!";
         }
 
-        if (jatekospont == 10)
-        {
+        if (jatekospont == 10){
             document.getElementById("eredmeny").innerHTML = ("!!!Nyertél " + userName + "!!!");
             isPlaying = false;
         }
-        else if (gepPont == 10)
-        {
+        else if (gepPont == 10){
             document.getElementById("eredmeny").innerHTML = ("!!!Nyert a robot!!!");
             isPlaying = false;
         }
@@ -95,6 +87,5 @@ function Ujrakezdes(){
     document.getElementById("jatekosP").innerHTML = "0";
     isPlaying = true;
     if (lastImg) 
-            lastImg.style.border = "none";
-        lastImg = img;
-}   
+        lastImg.style.border = "none";
+}
