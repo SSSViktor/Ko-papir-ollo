@@ -5,7 +5,15 @@ let lastImg = null;
 let jatekospont = 0;
 let gepPont = 0;
 
-function adatBevitel(){
+let felhasznalok = [
+    {
+        nev : "szuperadmin",
+        email : "superadmin@admin.hu",
+        nyeresSzam : 0
+    }
+]
+
+function adatBevitel(dolog){
     const regex = /^[a-zA-ZáÁűŰúÚőŐéÉóÓüÜöÖ]+$/;
     const nevValue = document.getElementById("nev").value
     const emailValue = document.getElementById("email").value
@@ -37,6 +45,8 @@ function adatBevitel(){
         document.getElementById("hiba").innerHTML = "Nem helyes az e-mail formátuma!";
         return;
     }
+
+    dolog();
 
     userName = nevValue;
     document.getElementById("form").style.display = "none";

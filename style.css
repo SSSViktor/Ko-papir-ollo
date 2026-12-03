@@ -5,9 +5,10 @@ form{
     color: green;
     width: 30%;
     margin: auto;
+    margin-top: 100px;
     display: flex;
     flex-direction: column;
-    padding: 100px;
+    padding: 50px;
     box-shadow: 10px 10px 10px lightgreen;
     background-color: lightgreen;
 }
@@ -40,4 +41,28 @@ p{
 }
 button{
     margin-bottom: 10px;
+}
+#regBej{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+#regBej input{
+    background-color: #04AA6D;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    padding: 15px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    width: 160px;
+}
+@media (max-width: 1100px) {
+    #regBej{
+        flex-direction: column;
+        gap: 20px;
+    }
 }
