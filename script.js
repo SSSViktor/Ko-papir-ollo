@@ -1,6 +1,7 @@
 let userName;
 let isPlaying = true;
 let lastImg = null;
+let playerObj;
 
 let jatekospont = 0;
 let gepPont = 0;
@@ -13,44 +14,51 @@ let felhasznalok = [
     }
 ]
 
-function adatBevitel(dolog){
-    const regex = /^[a-zA-ZáÁűŰúÚőŐéÉóÓüÜöÖ]+$/;
+function adatBevitel(mode){
     const nevValue = document.getElementById("nev").value
     const emailValue = document.getElementById("email").value
 
-    if (nevValue == ""){
-        document.getElementById("hiba").innerHTML = "Kell hogy legyen név!";
-        return;
+    try{
+        if (nevValue == "")
+            throw "Kell hogy legyen név!";
+
+        else if (!/^[a-zA-ZáÁűŰúÚőŐéÉóÓüÜöÖ]+$/.test(nevValue))
+            throw "Csak betűket tartalmazhat a név!";
+        
+        else if (nevValue.length < 8 || nevValue.length > 20)
+            throw "8 és 20 db karakternek kell leenie a névnek!";
+
+        else if (emailValue == "")
+            throw "Kell hogy legyen e-mail!";
+        
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue))
+            throw "Nem helyes az e-mail formátuma!";
     }
-    else if (!regex.test(nevValue)){
-        document.getElementById("hiba").innerHTML = "Csak betűket tartalmazhat a név!";
-        return;
-    }
-    else if (nevValue.length < 8 || nevValue.length > 20){
-        document.getElementById("hiba").innerHTML = "8 és 20 db karakternek kell leenie a névnek!";
+    catch(hiba){
+        document.getElementById("hiba").innerHTML = hiba;
         return;
     }
 
-    else if (emailValue == ""){
-        document.getElementById("hiba").innerHTML = "Kell hogy legyen e-mail!";
-        return;
+    if (mode == "bej"){
+        if (felhasznalok.some(felhasznalo => felhasznalo.nev === nevValue && felhasznalo.email === emailValue)){
+            userName = nevValue;
+            document.getElementById("form").style.display = "none";
+            document.getElementById("main").style.display = "block";
+            playerObj = felhasznalok.find(felhasznalo => felhasznalo.nev == userName)
+        }
+        else
+            document.getElementById("hiba").innerHTML = "Nincs ilyen felhsználó";
     }
-    else if (
-        !(emailValue.includes("@")) ||
-        !(emailValue.includes(".", emailValue.indexOf("@"))) ||
-        !(emailValue.length > emailValue.indexOf(".") + 1)  ||
-        emailValue[0] == "@" ||
-        emailValue.indexOf("@") + 1 == emailValue.indexOf("."))
-    {
-        document.getElementById("hiba").innerHTML = "Nem helyes az e-mail formátuma!";
-        return;
+    else{
+        if (!felhasznalok.some(felhasznalo => felhasznalo.nev === nevValue && felhasznalo.email === emailValue))
+            felhasznalok.push({
+                nev : nevValue,
+                email : emailValue,
+                nyeresSzam : 0
+            })
+        else
+            document.getElementById("hiba").innerHTML = "Már létezik ez a felhasználó";
     }
-
-    dolog();
-
-    userName = nevValue;
-    document.getElementById("form").style.display = "none";
-    document.getElementById("main").style.display = "block";
 }
 
 function jatekosValasztas(img) {
@@ -58,7 +66,7 @@ function jatekosValasztas(img) {
         if (lastImg) 
             lastImg.style.border = "none";
         lastImg = img;
-        img.style.border = "5px solid red";
+        img.style.border = "3px solid red";
 
         let gepvalasztas = ["papir", "ko", "ollo"][Math.floor(Math.random() * 3)];
         document.getElementById("gepvalasztas").src = "./img/" + gepvalasztas + ".png";
@@ -80,6 +88,7 @@ function jatekosValasztas(img) {
         if (jatekospont == 10){
             document.getElementById("eredmeny").innerHTML = ("!!!Nyertél " + userName + "!!!");
             isPlaying = false;
+            playerObj.nyeresSzam++;
         }
         else if (gepPont == 10){
             document.getElementById("eredmeny").innerHTML = ("!!!Nyert a robot!!!");
