@@ -6,8 +6,7 @@ let playerObj;
 let jatekospont = 0;
 let gepPont = 0;
 
-let felhasznalok = [
-    {
+let felhasznalok = [{
         nev : "szuperadmin",
         email : "superadmin@admin.hu",
         nyeresSzam : 0
@@ -50,14 +49,22 @@ function adatBevitel(mode){
             document.getElementById("hiba").innerHTML = "Nincs ilyen felhsználó";
     }
     else{
-        if (!felhasznalok.some(felhasznalo => felhasznalo.nev === nevValue && felhasznalo.email === emailValue))
-            felhasznalok.push({
-                nev : nevValue,
-                email : emailValue,
-                nyeresSzam : 0
-            })
+        if (!felhasznalok.some(felhasznalo => felhasznalo.email === emailValue))
+        {
+            if (!felhasznalok.some(felhasznalo => felhasznalo.nev === nevValue))
+            {
+                felhasznalok.push({
+                    nev : nevValue,
+                    email : emailValue,
+                    nyeresSzam : 0
+                })
+                document.getElementById("hiba").innerHTML = "Sikeres regisztráció";
+            }
+            else
+                document.getElementById("hiba").innerHTML = "Már létezik ezzel a névvel felhasználó";
+        }
         else
-            document.getElementById("hiba").innerHTML = "Már létezik ez a felhasználó";
+            document.getElementById("hiba").innerHTML = "Már létezik ezzel az e-mail címmel felhasználó";
     }
 }
 
@@ -86,9 +93,8 @@ function jatekosValasztas(img) {
         }
 
         if (jatekospont == 10){
-            document.getElementById("eredmeny").innerHTML = ("!!!Nyertél " + userName + "!!!");
+            document.getElementById("eredmeny").innerHTML = ("!!!Nyertél " + userName + "!!!\nNyerés szám: " + ++playerObj.nyeresSzam);
             isPlaying = false;
-            playerObj.nyeresSzam++;
         }
         else if (gepPont == 10){
             document.getElementById("eredmeny").innerHTML = ("!!!Nyert a robot!!!");
