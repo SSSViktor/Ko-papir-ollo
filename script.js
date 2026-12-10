@@ -32,39 +32,36 @@ function adatBevitel(mode){
         
         else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue))
             throw "Nem helyes az e-mail formátuma!";
+
+        else if (mode == "bej"){
+            if (felhasznalok.some(felhasznalo => felhasznalo.nev === nevValue && felhasznalo.email === emailValue)){
+                userName = nevValue;
+                document.getElementById("form").style.display = "none";
+                document.getElementById("main").style.display = "block";
+                playerObj = felhasznalok.find(felhasznalo => felhasznalo.nev == userName)
+            }
+            else
+                document.getElementById("hiba").innerHTML = "Nincs ilyen felhsználó";
+        }
+
+        else if (felhasznalok.some(felhasznalo => felhasznalo.email === emailValue))
+            throw "Már létezik ezzel az e-mail címmel felhasználó";
+
+        else if (felhasznalok.some(felhasznalo => felhasznalo.nev === nevValue))
+            throw "Már létezik ezzel a névvel felhasználó";
+
+        else{
+            felhasznalok.push({
+                nev : nevValue,
+                email : emailValue,
+                nyeresSzam : 0
+            })
+            throw "Sikeres regisztráció";
+        }
     }
     catch(hiba){
         document.getElementById("hiba").innerHTML = hiba;
         return;
-    }
-
-    if (mode == "bej"){
-        if (felhasznalok.some(felhasznalo => felhasznalo.nev === nevValue && felhasznalo.email === emailValue)){
-            userName = nevValue;
-            document.getElementById("form").style.display = "none";
-            document.getElementById("main").style.display = "block";
-            playerObj = felhasznalok.find(felhasznalo => felhasznalo.nev == userName)
-        }
-        else
-            document.getElementById("hiba").innerHTML = "Nincs ilyen felhsználó";
-    }
-    else{
-        if (!felhasznalok.some(felhasznalo => felhasznalo.email === emailValue))
-        {
-            if (!felhasznalok.some(felhasznalo => felhasznalo.nev === nevValue))
-            {
-                felhasznalok.push({
-                    nev : nevValue,
-                    email : emailValue,
-                    nyeresSzam : 0
-                })
-                document.getElementById("hiba").innerHTML = "Sikeres regisztráció";
-            }
-            else
-                document.getElementById("hiba").innerHTML = "Már létezik ezzel a névvel felhasználó";
-        }
-        else
-            document.getElementById("hiba").innerHTML = "Már létezik ezzel az e-mail címmel felhasználó";
     }
 }
 
