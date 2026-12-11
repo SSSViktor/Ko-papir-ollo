@@ -21,7 +21,7 @@ function adatBevitel(mode){
         if (nevValue == "")
             throw "Kell hogy legyen név!";
 
-        else if (!/^[a-zA-ZáÁűŰúÚőŐéÉóÓüÜöÖ]+$/.test(nevValue))
+        else if (!/^[a-zA-ZáÁűŰúÚőŐéÉóÓüÜöÖ ]+$/.test(nevValue))
             throw "Csak betűket tartalmazhat a név!";
         
         else if (nevValue.length < 8 || nevValue.length > 20)
